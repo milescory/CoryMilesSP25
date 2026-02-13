@@ -1,0 +1,98 @@
+﻿@page
+@model CoryMilesSP25.Pages.ProductPageModel
+@{
+}
+
+<h1>Our Products, Made Sustainable</h1>
+
+<form method="post" class="filterStyle" asp-page-handler="Filter">
+    <div class="row my-4">
+
+        <div class="col-sm-4 text-center">
+            @*This area is for filtering by clothing type using a dropdown list
+                Data will be populated by Clothing type. We should filter the foreign key value to 
+                filter for a faster query
+            *@
+            <select id="ddlClothingType" asp-items="Model.ListOfClothingType"
+                    asp-for="FilterTypeID" onchange="this.form.submit()">
+                <option value="0">-- Clothing Type --</option>
+            </select>
+        </div>
+
+
+
+        <div class="col-sm-4">
+            @*This area is for filtering by clothing color using a radio button
+            *@
+            <label class="form-label d-block text-center">Color</label>
+            @foreach (var item in Model.ListOfClothingColor)
+            {
+                <input type="radio" asp-for="FilterColorID" value="@item.ColorID" onchange="this.form.submit()" />
+
+                @item.ColorName
+            }
+
+        </div>
+
+        <div class="col-sm-4 text-center">
+            
+            <select id="ddlClothingSize" asp-items="Model.ListOfClothingSize"
+                    asp-for="FilterSizeID" onchange="this.form.submit()">
+                <option value="0">-- Clothing Size --</option>
+            </select>
+        </div>
+
+
+    </div>
+
+    <div class="row my-4">
+        @*Clear button for filters*@
+        <div class="col text-center">
+            <a class="btn btn-sm mybtn" asp-page="/ProductPage">Clear</a>
+        </div>
+    </div>
+
+
+</form>
+
+<div class="row">
+
+    @foreach (var item in Model.Products)
+    {
+
+        <div class="col-sm-4 mb-3">
+            <div class="card cardBackground product-card-hover">
+                <img src="@item.ImagePath" class="card-img-top product-image" alt="@item.ProductName">
+                <div class="card-body">
+
+                    <h5 class="card-title mb-2">@item.ProductName</h5>
+
+                    <h5 class="mt-2 mb-2 priceText">
+                        $@item.ClothingPrice.ToString("0.00")
+                    </h5>
+
+                    <p class="card-text text-white" style="font-size: 0.9rem;">
+                        @item.ProductDesc
+                    </p>
+
+                    <p class="card-text text-white" style="font-size: 0.9rem;">
+                        @item.ClothingTypeName | @item.ColorName | @item.SizeName
+                    </p>
+
+                    <div class="mt-auto">
+                        <a href="#" class="btn btn-light w-100">Add to Cart</a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    }
+
+</div>
+
+<script>
+    function submitFilterForm() {
+    document.getElementById('filterForm').submit();
+    }
+</script>
+

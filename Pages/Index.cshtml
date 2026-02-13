@@ -1,0 +1,242 @@
+﻿@page
+@model CoryMilesSP25.Pages.IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div class="mountain text-center d-flex flex-column justify-content-center align-items-center text-white">
+
+    <div class="row mountainText">
+        <h1>Pathfinder Outfitters</h1>
+    </div>
+
+    <div class="row">
+        <div>
+            <a href="/ProductPage" target="_blank" class="btn btn-secondary">
+                Products
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <h2 class="text-center w-100">Featured Products For The Season</h2>
+    <div class="col-md-3 mb-3">
+        <div class="card cardBackground product-card-hover">
+            <img src="~/images/greenjacket.png" class="card-img-top product-image" alt="Green Pathfinder Jacket">
+            <div class="card-body">
+                <h5 class="card-title mb-2 card-text">Pathfinder Jacket - Evergreen</h5>
+                <h5 class="mt-2 mb-2 priceText">$120.99</h5>
+                <p class="card-text text-white" style="font-size: 0.9rem;">
+                    Heavy green outdoor jacket, for the trails
+                </p>
+                <div class="mt-auto">
+                    <a href="#" class="btn btn-light w-100">View Details</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <div class="col-md-3 mb-3">
+        <div class="card cardBackground product-card-hover">
+            <img src="~/images/blackjacket.png" class="card-img-top product-image" alt="Black Pathfinder Jacket">
+            <div class="card-body">
+                <h5 class="card-title mb-2 card-text">Pathfinder Jacket - Nightfall</h5>
+                <h5 class="mt-2 mb-2 priceText">$119.99</h5>
+                <p class="card-text text-white" style="font-size: 0.9rem;">
+                    Heavy black outdoor jacket, for the trails.
+                </p>
+                <div class="mt-auto">
+                    <a href="#" class="btn btn-light w-100">View Details</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="col-md-3 mb-3">
+        <div class="card cardBackground product-card-hover">
+            <img src="~/images/brownpants.png" class="card-img-top product-image" alt="Brown Explorer Pants">
+            <div class="card-body">
+                <h5 class="card-title mb-2 card-text">Explorer Pants - Timber</h5>
+                <h5 class="mt-2 mb-2 priceText">$79.99</h5>
+                <p class="card-text text-white" style="font-size: 0.9rem;">
+                    Hiking brown shorts for the trails and cliffs
+                </p>
+                <div class="mt-auto">
+                    <a href="#" class="btn btn-light w-100">View Details</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card cardBackground product-card-hover">
+            <img src="~/images/graypants.png" class="card-img-top product-image" alt="Gray Explorer Pants">
+            <div class="card-body">
+                <h5 class="card-title mb-2 card-text">Explorer Pants — Fog</h5>
+                <h5 class="mt-2 mb-2 priceText">$79.99</h5>
+                <p class="card-text text-white" style="font-size: 0.9rem;">
+                    Regular fit gray pants meant for all weather conditions
+                </p>
+                <div class="mt-auto">
+                    <a href="#" class="btn btn-light w-100">View Details</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="container mt-5 mb-5">
+    <div class="row align-items-center">
+
+        <div class="col-md-6">
+                <h1>Our Products in Action</h1>
+            
+                <p>See how our gear holds up in the real world! Based right here in Washington state, our company designs high-quality outdoor and hiking apparel built to withstand the diverse landscapes of the Pacific Northwest. In this video, one of our customers takes our clothing out on the trails, showcasing its durability and comfort against Washington’s rugged terrain. We’re proud to support both national and local parks, and every piece of clothing you wear helps us give back to the wild places we all love to explore.</p>
+            
+        </div>
+
+
+        <div class=" justify-content-center col-md-6">
+
+            <div class="d-flex justify-content-center">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/mLmXN59X3WM?si=5FWc906eLo5zyXrM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid carouselBackground">
+    <div class="row">
+        <div class="col-12 text-center">
+            <h1 class="my-4">Our Mission of Giving Back</h1>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-7">
+
+            <div id="parksCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
+
+                @* Indicators/Dots *@
+                <div class="carousel-indicators">
+
+
+
+                    <button type="button" data-bs-target="#parksCarousel" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#parksCarousel" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#parksCarousel" data-bs-slide-to="2"></button>
+                    <button type="button" data-bs-target="#parksCarousel" data-bs-slide-to="3"></button>
+                    <button type="button" data-bs-target="#parksCarousel" data-bs-slide-to="4"></button>
+                    <button type="button" data-bs-target="#parksCarousel" data-bs-slide-to="5"></button>
+                </div>
+
+                @* The slideshow/carousel  *@
+                <div class="carousel-inner">
+                    @* Only one of the images should be 'active' and it should correspond
+                to the images. *@
+
+                    @* Duplicate the div because without the 'active' for any other images. *@
+                    <div class="carousel-item active">
+                        <img src="~/images/rainier.jpg" alt="Mountain Rainier in Washington" class="img-fluid w-75 d-block mx-auto" />
+
+                        <div class="carousel-caption ">
+                            <h5>Mount Rainier National Park</h5>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item">
+                        <img src="~/images/shore.jpg" alt="Olympic National Parks Shores" class="img-fluid w-75 d-block mx-auto" />
+                        <div class="carousel-caption ">
+                            <h5>Shores of Olympic National Park</h5>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item">
+                        <img src="~/images/lake.jpg" alt="Blue Lake in North Cascades National Park" class="img-fluid w-75 d-block mx-auto" />
+                        <div class="carousel-caption ">
+                            <h5>Lake Diablo of North Cascades National Park</h5>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item">
+                        <img src="~/images/cascades.jpg" alt="North Cascades National Park" class="img-fluid w-75 d-block mx-auto" />
+                        <div class="carousel-caption ">
+                            <h5>North Cascades National Park</h5>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item">
+                        <img src="~/images/bay.jpg" alt="Sunset on Cape Flattery" class="img-fluid w-75 d-block mx-auto" />
+                        <div class="carousel-caption ">
+                            <h5>Sunset on Cape Flattery</h5>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item">
+                        <img src="~/images/olympic.jpg" alt="Rainforest in Olympic National Park" class="img-fluid w-75 d-block mx-auto" />
+                        <div class="carousel-caption ">
+                            <h5>Dense Rainforests of Olympic National Park</h5>
+                        </div>
+                    </div>
+                </div>
+
+                @* Left and right controls/icons *@
+                @* The data-bs-target has to be the name used in the ID of the carousel
+            with a '#' in front of the name.*@
+                <button class="carousel-control-prev" type="button" data-bs-target="#parksCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#parksCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+            </div>
+        </div>
+
+        <div class="col-lg-5 d-flex align-items-center">
+            <p>
+                At the heart of our mission is a deep commitment to preserving the natural beauty of Washington’s state parks and the nation’s treasured National Parks. A portion of every purchase goes directly to supporting park maintenance, trail restoration, and conservation projects. We also partner with local organizations to fund educational programs that inspire future generations of outdoor enthusiasts. By choosing our gear, you’re not just preparing for your next adventure—you’re helping protect the wild spaces that make those adventures possible.
+            </p>
+
+        </div>
+    </div>
+</div>
+
+<div class="row my-5">
+    <h2 class="text-center">What Our Customers Say</h2>
+    <div class="col-md-4">
+        <div class="card p-3 reviews">
+            <p>"Absolutely love my Pathfinder jacket! Held up perfectly on my hike through the Cascades."</p>
+            <p class="text-end">- Sarah P.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-3 reviews">
+            <p>"The Explorer pants are my go-to. Comfortable and durable."</p>
+            <p class="text-end">- Mike D.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-3 reviews">
+            <p>"Stylish, functional, and love the mission supporting national parks."</p>
+            <p class="text-end">- Jessie K.</p>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <img src="~/images/mountaineering.jpg" class="img-fluid w-100 rounded" alt="Mountaineering">
+    </div>
+
+    <div class="col-md-6">
+        <img src="~/images/top.jpg" class="img-fluid w-100 rounded" alt="Mountain top">
+    </div>
+</div>
+
+
+
